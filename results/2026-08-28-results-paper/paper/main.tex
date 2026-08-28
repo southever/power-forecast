@@ -1,6 +1,6 @@
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{booktabs,graphicx,amsmath,hyperref,tikz}
+\usepackage{booktabs,graphicx,amsmath,hyperref,tikz,float}
 \usetikzlibrary{positioning}
 \usepackage[backend=biber,style=gb7714-2015]{biblatex}
 \addbibresource{references.bib}
@@ -23,7 +23,7 @@
 \section{数据与方法}
 原始数据经阶段 1 预处理为 15 分钟粒度序列。M2 特征为 hour、weekday、month、NetLoad、AvailableThermal 和 ReserveMargin；M3 在此基础上加入负荷、风电和光伏预测误差的前一日值及过去 7 日均值。目标为 $RT>DA$ 的二分类标签。数据按完整日期固定划分为 Train、Validation、Test；Test 为 2026-06-01 至 2026-07-06，共 3,456 行。
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[node distance=7mm, every node/.style={draw, rounded corners, align=center, font=\small}]
 \node (in) {预测时可用字段\\M2：日历与系统预测};
@@ -38,7 +38,7 @@
 \end{figure}
 
 \section{实验结果}
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{冻结 Test 窗口上的指标}
 \begin{tabular}{lrrr}\toprule
@@ -51,9 +51,9 @@ M3-ARF & 0.5978 & 0.4719 & 0.5911\\\bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[ht]\centering\includegraphics[width=.88\linewidth]{../figures/metric_comparison.pdf}\caption{五组结果的三项指标。}\end{figure}
-\begin{figure}[ht]\centering\includegraphics[width=.72\linewidth]{../figures/roc_curves.pdf}\caption{四个学习模型的 ROC 曲线。}\end{figure}
-\begin{figure}[ht]\centering\includegraphics[width=.82\linewidth]{../figures/m3_m2_differences.pdf}\caption{M3 相对 M2 的描述性差值。}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.88\linewidth]{../figures/metric_comparison.pdf}\caption{五组结果的三项指标。}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.72\linewidth]{../figures/roc_curves.pdf}\caption{四个学习模型的 ROC 曲线。}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.82\linewidth]{../figures/m3_m2_differences.pdf}\caption{M3 相对 M2 的描述性差值。}\end{figure}
 
 \section{讨论与限制}
 在该固定 Test 窗口上，M3-ARF 的三项指标高于 M2-ARF；M3-RF 的 Accuracy 低于 M2-RF，但 F1 和 ROC-AUC 略高。上述差值只描述本数据集、时间窗口和既定协议下的观察结果。本文没有进行显著性检验、置信区间、因果分析、新模型训练或第二环境复现，因此不能将差值解释为稳定优势。
