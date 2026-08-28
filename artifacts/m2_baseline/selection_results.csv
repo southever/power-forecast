@@ -1,0 +1,13 @@
+model,candidate_id,params,accuracy,f1,roc_auc,selected
+rf,RF-01,"{""max_depth"": null, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.5465856481481481,0.3357354811360746,0.49820446883152675,False
+rf,RF-02,"{""max_depth"": null, ""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.5436921296296297,0.3387840670859539,0.5033202303418866,False
+rf,RF-03,"{""max_depth"": null, ""max_features"": ""sqrt"", ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.5954861111111112,0.3252895752895753,0.5148756597256039,False
+rf,RF-04,"{""max_depth"": null, ""max_features"": 0.5, ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.5717592592592593,0.32971014492753625,0.5153108144230989,False
+rf,RF-05,"{""max_depth"": 12, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.6226851851851852,0.29360780065005415,0.5046128470099691,False
+rf,RF-06,"{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.6388888888888888,0.3004484304932735,0.5142133957193211,False
+rf,RF-07,"{""max_depth"": 12, ""max_features"": ""sqrt"", ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.6530671296296297,0.2992402104032729,0.5139978905357998,False
+rf,RF-08,"{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.6345486111111112,0.2876480541455161,0.5178765694061381,True
+arf,ARF-01,"{""grace_period"": 50, ""n_models"": 10, ""seed"": 42}",0.6542245370370371,0.2535915053091818,0.47589595243966376,False
+arf,ARF-02,"{""grace_period"": 100, ""n_models"": 10, ""seed"": 42}",0.6359953703703703,0.22916666666666666,0.47753379183442574,True
+arf,ARF-03,"{""grace_period"": 50, ""n_models"": 20, ""seed"": 42}",0.6400462962962963,0.20256410256410257,0.4678484915673236,False
+arf,ARF-04,"{""grace_period"": 100, ""n_models"": 20, ""seed"": 42}",0.6432291666666666,0.2131461391193363,0.4672355450934236,False

@@ -1,0 +1,27 @@
+{
+  "input": "E:\\power forecast 2\\data\\processed\\market_m2_m3.csv",
+  "input_sha256": "ae81ad90863973deb3212b140a360406a967e1c80e2823240a811f17eeec58ed",
+  "total_rows": 23040,
+  "total_dates": 240,
+  "rows_per_date": 96,
+  "splits": {
+    "train": {
+      "start": "2025-11-06",
+      "end": "2026-04-24",
+      "dates": 168,
+      "rows": 16128
+    },
+    "validation": {
+      "start": "2026-04-25",
+      "end": "2026-05-31",
+      "dates": 36,
+      "rows": 3456
+    },
+    "test": {
+      "start": "2026-06-01",
+      "end": "2026-07-06",
+      "dates": 36,
+      "rows": 3456
+    }
+  }
+}
