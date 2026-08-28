@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-08-28T09:33:29.834671+00:00",
+  "threshold": 0.5,
+  "common_test_rows": 3456,
+  "inputs_and_outputs": [
+    {
+      "path": "artifacts\\m2_baseline\\test_predictions.csv",
+      "bytes": 300146,
+      "sha256": "06e842f635b2713d37dcd77e504d8aa3821bea65b451510a9876661fc737e79c"
+    },
+    {
+      "path": "artifacts\\m2_baseline_rerun\\test_predictions.csv",
+      "bytes": 227575,
+      "sha256": "6ed0246e146674eb289a9e5c8fc8eff4024d12e66da3db201dda156bafb25051"
+    },
+    {
+      "path": "artifacts\\m3_historical_error\\test_predictions.csv",
+      "bytes": 227092,
+      "sha256": "17ea5bd413945aa8b729c4165988ebe212a2fbd7fc80667e9a8d52f1ba12a3b7"
+    },
+    {
+      "path": "results\\2026-08-28-results-paper\\frozen\\final_metrics.csv",
+      "bytes": 635,
+      "sha256": "281e22b396bcbcc7a6aae026f495429d2ee50c551604cd419bd937179a9a1402"
+    },
+    {
+      "path": "results\\2026-08-28-results-paper\\frozen\\descriptive_differences.csv",
+      "bytes": 1422,
+      "sha256": "5f2fa234d826e93324c0de8911b546ce430b104e070921c7cb754b6baa6b6c68"
+    },
+    {
+      "path": "results\\2026-08-28-results-paper\\frozen\\roc_predictions.csv",
+      "bytes": 327287,
+      "sha256": "4156d4e277b7443849ae7712c8eeba02790697bccb25a012916c9b48565905cd"
+    },
+    {
+      "path": "results\\2026-08-28-results-paper\\frozen\\claim_evidence.csv",
+      "bytes": 1778,
+      "sha256": "32fdc2dee268069a701965a2a5ba616598530b366664991631c6115826aa089e"
+    }
+  ]
+}

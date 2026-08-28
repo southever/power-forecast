@@ -1,0 +1,16 @@
+claim_id,claim_type,model,metric,value,evidence_file,evidence_column,allowed_wording
+majority_accuracy,metric,majority,accuracy,0.566261574074074,final_metrics.csv,accuracy,fixed Test sample descriptive result
+majority_f1,metric,majority,f1,0,final_metrics.csv,f1,fixed Test sample descriptive result
+majority_roc_auc,metric,majority,roc_auc,0.5,final_metrics.csv,roc_auc,fixed Test sample descriptive result
+M2-RF_accuracy,metric,M2-RF,accuracy,0.56568287037037,final_metrics.csv,accuracy,fixed Test sample descriptive result
+M2-RF_f1,metric,M2-RF,f1,0.155317951603827,final_metrics.csv,f1,fixed Test sample descriptive result
+M2-RF_roc_auc,metric,M2-RF,roc_auc,0.52528188610155,final_metrics.csv,roc_auc,fixed Test sample descriptive result
+M2-ARF_accuracy,metric,M2-ARF,accuracy,0.562789351851852,final_metrics.csv,accuracy,fixed Test sample descriptive result
+M2-ARF_f1,metric,M2-ARF,f1,0.460549803641557,final_metrics.csv,f1,fixed Test sample descriptive result
+M2-ARF_roc_auc,metric,M2-ARF,roc_auc,0.56256155099823,final_metrics.csv,roc_auc,fixed Test sample descriptive result
+M3-RF_accuracy,metric,M3-RF,accuracy,0.541087962962963,final_metrics.csv,accuracy,fixed Test sample descriptive result
+M3-RF_f1,metric,M3-RF,f1,0.129527991218441,final_metrics.csv,f1,fixed Test sample descriptive result
+M3-RF_roc_auc,metric,M3-RF,roc_auc,0.540440348070575,final_metrics.csv,roc_auc,fixed Test sample descriptive result
+M3-ARF_accuracy,metric,M3-ARF,accuracy,0.597800925925926,final_metrics.csv,accuracy,fixed Test sample descriptive result
+M3-ARF_f1,metric,M3-ARF,f1,0.471884498480243,final_metrics.csv,f1,fixed Test sample descriptive result
+M3-ARF_roc_auc,metric,M3-ARF,roc_auc,0.591132122488063,final_metrics.csv,roc_auc,fixed Test sample descriptive result

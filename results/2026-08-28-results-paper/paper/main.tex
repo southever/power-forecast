@@ -1,0 +1,65 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,hyperref,tikz}
+\usetikzlibrary{positioning}
+\usepackage[backend=biber,style=gb7714-2015]{biblatex}
+\addbibresource{references.bib}
+\title{日前—实时电价方向预测中的历史误差特征与随机森林比较}
+\author{}
+\date{2026年8月}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文在固定的时间划分和 Test-Then-Train 评价协议下，比较多数类基线、随机森林（RF）和自适应随机森林（ARF）在两组特征上的电价方向预测结果。M2 仅使用预测时可用的日历、净负荷、可用火电和备用裕度；M3 进一步加入严格滞后的历史预测误差。所有数值均由冻结的 3,456 个 Test 时间戳逐样本预测复算。结果显示，M3-ARF 的 Accuracy、F1 和 ROC-AUC 分别为 0.5978、0.4719 和 0.5911；这些结果是固定 Test 窗口上的描述性观察，不用于宣称普遍优势或因果关系。
+\end{abstract}
+
+\section{引言}
+日前与实时电价的差异会影响电力交易和调度决策。本文关注一个受限问题：在预测时点只使用可获得信息，判断实时价格是否高于日前价格。研究问题有三项：M2 是否包含可用预测信息，严格滞后的 M3 历史误差是否带来额外信息，以及相同特征边界下 RF 与 ARF 的结果如何变化。
+
+\section{相关工作}
+随机森林通过多棵随机化决策树进行集成学习\cite{breiman2001}。面对随时间变化的数据流，自适应随机森林提供了按数据流更新的集成机制\cite{gomes2017}。电力价格预测文献强调时间依赖、非平稳性和信息可用性；本文因此采用时间顺序划分，并将实际运行字段排除在预测输入之外。
+
+\section{数据与方法}
+原始数据经阶段 1 预处理为 15 分钟粒度序列。M2 特征为 hour、weekday、month、NetLoad、AvailableThermal 和 ReserveMargin；M3 在此基础上加入负荷、风电和光伏预测误差的前一日值及过去 7 日均值。目标为 $RT>DA$ 的二分类标签。数据按完整日期固定划分为 Train、Validation、Test；Test 为 2026-06-01 至 2026-07-06，共 3,456 行。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={draw, rounded corners, align=center, font=\small}]
+\node (in) {预测时可用字段\\M2：日历与系统预测};
+\node (m3) [below=of in] {严格滞后历史误差\\M3：前一日/过去7日};
+\node (split) [below=of m3] {按完整日期划分\\Train / Validation / Test};
+\node (pred) [below left=10mm and 8mm of split] {RF：Test 固定预测};
+\node (arf) [below right=10mm and 8mm of split] {ARF：每日 96 行\\先预测后更新};
+\node (out) [below=12mm of split] {共同 Test：3,456 行\\Accuracy / F1 / ROC-AUC};
+\draw[->] (in)--(m3)--(split); \draw[->] (split)--(pred); \draw[->] (split)--(arf); \draw[->] (pred)--(out); \draw[->] (arf)--(out);
+\end{tikzpicture}
+\caption{实验流程与信息边界。目标日实际价格和运行字段不进入预测、调参或阈值选择。}
+\end{figure}
+
+\section{实验结果}
+\begin{table}[ht]
+\centering
+\caption{冻结 Test 窗口上的指标}
+\begin{tabular}{lrrr}\toprule
+模型 & Accuracy & F1 & ROC-AUC\\\midrule
+多数类 & 0.5663 & 0.0000 & 0.5000\\
+M2-RF & 0.5657 & 0.1553 & 0.5253\\
+M2-ARF & 0.5628 & 0.4605 & 0.5626\\
+M3-RF & 0.5411 & 0.1295 & 0.5404\\
+M3-ARF & 0.5978 & 0.4719 & 0.5911\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]\centering\includegraphics[width=.88\linewidth]{../figures/metric_comparison.pdf}\caption{五组结果的三项指标。}\end{figure}
+\begin{figure}[ht]\centering\includegraphics[width=.72\linewidth]{../figures/roc_curves.pdf}\caption{四个学习模型的 ROC 曲线。}\end{figure}
+\begin{figure}[ht]\centering\includegraphics[width=.82\linewidth]{../figures/m3_m2_differences.pdf}\caption{M3 相对 M2 的描述性差值。}\end{figure}
+
+\section{讨论与限制}
+在该固定 Test 窗口上，M3-ARF 的三项指标高于 M2-ARF；M3-RF 的 Accuracy 低于 M2-RF，但 F1 和 ROC-AUC 略高。上述差值只描述本数据集、时间窗口和既定协议下的观察结果。本文没有进行显著性检验、置信区间、因果分析、新模型训练或第二环境复现，因此不能将差值解释为稳定优势。
+
+\section{结论}
+在严格的时间顺序和信息边界下，滞后历史误差特征与 ARF 组合在本 Test 窗口取得最高三项指标。冻结产物提供了逐样本预测、指标、差值和哈希证据，便于复核；结论范围限于既定实验设置。
+
+\printbibliography
+\end{document}

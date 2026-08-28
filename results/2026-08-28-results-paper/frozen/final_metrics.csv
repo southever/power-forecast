@@ -1,0 +1,6 @@
+model,feature_set,model_type,n_test,accuracy,f1,roc_auc,source
+majority,M2,baseline,3456,0.566261574074074,0,0.5,artifacts\m2_baseline\test_predictions.csv
+M2-RF,M2,RF,3456,0.56568287037037,0.155317951603827,0.52528188610155,artifacts\m2_baseline\test_predictions.csv
+M2-ARF,M2,ARF,3456,0.562789351851852,0.460549803641557,0.56256155099823,artifacts\m2_baseline\test_predictions.csv
+M3-RF,M3,RF,3456,0.541087962962963,0.129527991218441,0.540440348070575,artifacts\m3_historical_error\test_predictions.csv
+M3-ARF,M3,ARF,3456,0.597800925925926,0.471884498480243,0.591132122488063,artifacts\m3_historical_error\test_predictions.csv
