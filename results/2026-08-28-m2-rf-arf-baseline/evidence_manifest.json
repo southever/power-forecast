@@ -1,0 +1,133 @@
+{
+  "recorded_at": "2026-08-28T16:24:52.3901450+08:00",
+  "git": {
+    "branch": "feature/2026-08-28-m2-rf-arf-baseline",
+    "head": "01580c1679b3361c838da8a3586ba92289a7bcdd",
+    "head_commit_time": "2026-08-28T16:21:37+08:00",
+    "head_subject": "ok"
+  },
+  "environment": {
+    "os": "Windows",
+    "python_executable": "E:\\power forecast\\.python312-embed\\python.exe",
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "river": "0.24.2",
+    "pytest": "9.0.2",
+    "temp_root": "E:\\power forecast 2\\.tmp"
+  },
+  "input": {
+    "path": "data/processed/market_m2_m3.csv",
+    "sha256": "ae81ad90863973deb3212b140a360406a967e1c80e2823240a811f17eeec58ed",
+    "rows": 23040,
+    "dates": 240,
+    "rows_per_date": 96
+  },
+  "splits": {
+    "train": {
+      "start": "2025-11-06",
+      "end": "2026-04-24",
+      "dates": 168,
+      "rows": 16128,
+      "label_0": 9028,
+      "label_1": 7100,
+      "positive_rate": 0.440228175
+    },
+    "validation": {
+      "start": "2026-04-25",
+      "end": "2026-05-31",
+      "dates": 36,
+      "rows": 3456,
+      "label_0": 2485,
+      "label_1": 971,
+      "positive_rate": 0.280960648
+    },
+    "test": {
+      "start": "2026-06-01",
+      "end": "2026-07-06",
+      "dates": 36,
+      "rows": 3456,
+      "label_0": 1957,
+      "label_1": 1499,
+      "positive_rate": 0.433738426
+    }
+  },
+  "features": [
+    "hour",
+    "weekday",
+    "month",
+    "NetLoad",
+    "AvailableThermal",
+    "ReserveMargin"
+  ],
+  "selected": {
+    "rf": {
+      "candidate_id": "RF-08",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "random_state": 42
+      }
+    },
+    "arf": {
+      "candidate_id": "ARF-02",
+      "params": {
+        "n_models": 10,
+        "grace_period": 100,
+        "seed": 42
+      }
+    }
+  },
+  "test_metrics": {
+    "majority": {
+      "accuracy": 0.5662615740740741,
+      "f1": 0.0,
+      "roc_auc": 0.5
+    },
+    "rf": {
+      "accuracy": 0.5656828703703703,
+      "f1": 0.15531795160382666,
+      "roc_auc": 0.5252818861015502
+    },
+    "arf": {
+      "accuracy": 0.5627893518518519,
+      "f1": 0.46054980364155657,
+      "roc_auc": 0.5625615509982298
+    }
+  },
+  "validation": {
+    "latest_pytest_result": "7 passed in 1.00s",
+    "rf_candidates": 8,
+    "arf_candidates": 4,
+    "test_prediction_rows": 3456,
+    "unique_test_timestamps": 3456,
+    "saved_metrics_recomputed": true,
+    "input_hash_verified": true,
+    "probabilities_within_unit_interval": true
+  },
+  "artifacts": {
+    "split.json": {
+      "bytes": 626,
+      "sha256": "6e19fa9d6c894606cba10d35868cd75dda111b5fffba642d06a118df46bb513a"
+    },
+    "selection_results.csv": {
+      "bytes": 2123,
+      "sha256": "3abcef5013d225050110f0441ea10fe13c094522b8e21b9cc9fdb506bbbd1026"
+    },
+    "test_predictions.csv": {
+      "bytes": 300146,
+      "sha256": "06e842f635b2713d37dcd77e504d8aa3821bea65b451510a9876661fc737e79c"
+    },
+    "metrics.json": {
+      "bytes": 751,
+      "sha256": "01de72d5ec50b72e98f69ab7af46d526141ef8b7de6b57cd898478ed9fb66a65"
+    },
+    "run_manifest.json": {
+      "bytes": 665,
+      "sha256": "5df3a1715263a5a0eb275a2f53bd9bf42f677bcbd25d4ea80fc142299ca6b22c"
+    }
+  }
+}
