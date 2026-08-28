@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-08-28T09:01:39.532116+00:00",
+  "feature_set": "m2",
+  "python": "3.12.10",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "river": "0.24.2"
+  },
+  "seed": 42,
+  "threshold": 0.5,
+  "features": [
+    "hour",
+    "weekday",
+    "month",
+    "NetLoad",
+    "AvailableThermal",
+    "ReserveMargin"
+  ],
+  "input": "E:\\power forecast 2\\data\\processed\\market_m2_m3.csv",
+  "output": "E:\\power forecast 2\\artifacts\\m2_baseline_rerun",
+  "protocol": {
+    "split": "chronological complete dates 70/15/15",
+    "selection": "validation roc_auc, f1, candidate_id",
+    "rf_test": "frozen",
+    "arf_validation_test": "daily 96 predictions then daily update"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "status": "identical",
+  "tolerance": 1e-12,
+  "baseline_directory": "E:\\power forecast 2\\artifacts\\m2_baseline",
+  "rows": {
+    "baseline": 3456,
+    "rerun": 3456,
+    "common_compared": 3456,
+    "same_row_count": true
+  },
+  "timestamp_sequence_equal": true,
+  "labels_equal": true,
+  "selected": {
+    "rf": {
+      "equal": true,
+      "baseline": {
+        "candidate_id": "RF-08",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 0.5,
+          "random_state": 42
+        }
+      },
+      "rerun": {
+        "candidate_id": "RF-08",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 0.5,
+          "random_state": 42
+        }
+      }
+    },
+    "arf": {
+      "equal": true,
+      "baseline": {
+        "candidate_id": "ARF-02",
+        "params": {
+          "n_models": 10,
+          "grace_period": 100,
+          "seed": 42
+        }
+      },
+      "rerun": {
+        "candidate_id": "ARF-02",
+        "params": {
+          "n_models": 10,
+          "grace_period": 100,
+          "seed": 42
+        }
+      }
+    }
+  },
+  "metrics": {
+    "rf": {
+      "accuracy": {
+        "baseline": 0.5656828703703703,
+        "rerun": 0.5656828703703703,
+        "difference": 0.0,
+        "equal_within_tolerance": true
+      },
+      "f1": {
+        "baseline": 0.15531795160382666,
+        "rerun": 0.15531795160382666,
+        "difference": 0.0,
+        "equal_within_tolerance": true
+      },
+      "roc_auc": {
+        "baseline": 0.5252818861015502,
+        "rerun": 0.5252818861015502,
+        "difference": 0.0,
+        "equal_within_tolerance": true
+      }
+    },
+    "arf": {
+      "accuracy": {
+        "baseline": 0.5627893518518519,
+        "rerun": 0.5627893518518519,
+        "difference": 0.0,
+        "equal_within_tolerance": true
+      },
+      "f1": {
+        "baseline": 0.46054980364155657,
+        "rerun": 0.46054980364155657,
+        "difference": 0.0,
+        "equal_within_tolerance": true
+      },
+      "roc_auc": {
+        "baseline": 0.5625615509982298,
+        "rerun": 0.5625615509982298,
+        "difference": 0.0,
+        "equal_within_tolerance": true
+      }
+    }
+  },
+  "predictions": {
+    "rf_prediction": {
+      "difference_count": 0,
+      "max_absolute_difference": null,
+      "examples": []
+    },
+    "rf_probability": {
+      "difference_count": 0,
+      "max_absolute_difference": 2.220446049250313e-16,
+      "examples": []
+    },
+    "arf_prediction": {
+      "difference_count": 0,
+      "max_absolute_difference": null,
+      "examples": []
+    },
+    "arf_probability": {
+      "difference_count": 0,
+      "max_absolute_difference": 9.71445146547012e-17,
+      "examples": []
+    }
+  },
+  "continue_m3": true
+}

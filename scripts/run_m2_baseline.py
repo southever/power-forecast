@@ -126,8 +126,11 @@ def split_data(frame: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return splits
 
 
-def extract_features(frame: pd.DataFrame) -> pd.DataFrame:
-    return frame.loc[:, M2_COLUMNS].copy()
+def extract_features(
+    frame: pd.DataFrame, feature_columns: list[str] | None = None
+) -> pd.DataFrame:
+    columns = M2_COLUMNS if feature_columns is None else feature_columns
+    return frame.loc[:, columns].copy()
 
 
 def classification_metrics(y_true: Any, probabilities: Any) -> dict[str, float]:
@@ -148,19 +151,25 @@ def predict_rf_frozen(
     return predictions, probabilities
 
 
-def arf_pretrain(model: forest.ARFClassifier, frame: pd.DataFrame) -> None:
-    records = extract_features(frame).to_dict(orient="records")
+def arf_pretrain(
+    model: forest.ARFClassifier,
+    frame: pd.DataFrame,
+    feature_columns: list[str] | None = None,
+) -> None:
+    records = extract_features(frame, feature_columns).to_dict(orient="records")
     labels = frame["price_direction"].astype(int).tolist()
     for features, label in zip(records, labels, strict=True):
         model.learn_one(features, label)
 
 
 def arf_predict_then_train(
-    model: forest.ARFClassifier, frame: pd.DataFrame
+    model: forest.ARFClassifier,
+    frame: pd.DataFrame,
+    feature_columns: list[str] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     probabilities: list[float] = []
     for _, day in frame.groupby("date", sort=True):
-        records = extract_features(day).to_dict(orient="records")
+        records = extract_features(day, feature_columns).to_dict(orient="records")
         labels = day["price_direction"].astype(int).tolist()
 
         day_probabilities = [
@@ -218,11 +227,13 @@ def choose_candidate(results: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def select_rf(
-    train: pd.DataFrame, validation: pd.DataFrame
+    train: pd.DataFrame,
+    validation: pd.DataFrame,
+    feature_columns: list[str] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    x_train = extract_features(train)
+    x_train = extract_features(train, feature_columns)
     y_train = train["price_direction"].astype(int)
-    x_validation = extract_features(validation)
+    x_validation = extract_features(validation, feature_columns)
     y_validation = validation["price_direction"].astype(int)
     results = []
 
@@ -246,7 +257,9 @@ def select_rf(
 
 
 def select_arf(
-    train: pd.DataFrame, validation: pd.DataFrame
+    train: pd.DataFrame,
+    validation: pd.DataFrame,
+    feature_columns: list[str] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     y_validation = validation["price_direction"].astype(int)
     results = []
@@ -254,8 +267,10 @@ def select_arf(
     for candidate_id, params in arf_candidates():
         print(f"Evaluating {candidate_id}", flush=True)
         model = forest.ARFClassifier(**params)
-        arf_pretrain(model, train)
-        _, probabilities = arf_predict_then_train(model, validation)
+        arf_pretrain(model, train, feature_columns)
+        _, probabilities = arf_predict_then_train(
+            model, validation, feature_columns
+        )
         metrics = classification_metrics(y_validation, probabilities)
         results.append(
             {

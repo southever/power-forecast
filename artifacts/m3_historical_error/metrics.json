@@ -1,0 +1,32 @@
+{
+  "rf": {
+    "accuracy": 0.5410879629629629,
+    "f1": 0.12952799121844127,
+    "roc_auc": 0.5404403480705754
+  },
+  "arf": {
+    "accuracy": 0.5978009259259259,
+    "f1": 0.47188449848024316,
+    "roc_auc": 0.5911321224880631
+  },
+  "selected": {
+    "rf": {
+      "candidate_id": "RF-06",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "random_state": 42
+      }
+    },
+    "arf": {
+      "candidate_id": "ARF-01",
+      "params": {
+        "n_models": 10,
+        "grace_period": 50,
+        "seed": 42
+      }
+    }
+  }
+}

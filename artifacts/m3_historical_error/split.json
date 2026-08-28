@@ -1,0 +1,43 @@
+{
+  "input": "E:\\power forecast 2\\data\\processed\\market_m2_m3.csv",
+  "input_sha256": "ae81ad90863973deb3212b140a360406a967e1c80e2823240a811f17eeec58ed",
+  "feature_set": "m3",
+  "features": [
+    "hour",
+    "weekday",
+    "month",
+    "NetLoad",
+    "AvailableThermal",
+    "ReserveMargin",
+    "LoadError_lag1",
+    "LoadError_mean_7d",
+    "WindError_lag1",
+    "WindError_mean_7d",
+    "SolarError_lag1",
+    "SolarError_mean_7d"
+  ],
+  "total_rows": 23040,
+  "total_dates": 240,
+  "rows_per_date": 96,
+  "common_test_rows": 3456,
+  "splits": {
+    "train": {
+      "start": "2025-11-06",
+      "end": "2026-04-24",
+      "dates": 168,
+      "rows": 16128
+    },
+    "validation": {
+      "start": "2026-04-25",
+      "end": "2026-05-31",
+      "dates": 36,
+      "rows": 3456
+    },
+    "test": {
+      "start": "2026-06-01",
+      "end": "2026-07-06",
+      "dates": 36,
+      "rows": 3456
+    }
+  }
+}

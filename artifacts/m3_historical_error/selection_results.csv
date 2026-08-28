@@ -1,0 +1,13 @@
+model,candidate_id,params,accuracy,f1,roc_auc,selected
+rf,RF-01,"{""max_depth"": null, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.5708912037037037,0.36920459378987663,0.5508221315534816,False
+rf,RF-02,"{""max_depth"": null, ""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.5266203703703703,0.4055232558139535,0.556167281754378,False
+rf,RF-03,"{""max_depth"": null, ""max_features"": ""sqrt"", ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.5951967592592593,0.33728090952155376,0.5539900577512449,False
+rf,RF-04,"{""max_depth"": null, ""max_features"": 0.5, ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.5483217592592593,0.4146981627296588,0.5603901472687826,False
+rf,RF-05,"{""max_depth"": 12, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.5807291666666666,0.33805390589310186,0.5445890585531729,False
+rf,RF-06,"{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 300, ""random_state"": 42}",0.5679976851851852,0.395791177660866,0.5626504650974851,True
+rf,RF-07,"{""max_depth"": 12, ""max_features"": ""sqrt"", ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.6154513888888888,0.3311524911927529,0.5520749626492217,False
+rf,RF-08,"{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 5, ""n_estimators"": 300, ""random_state"": 42}",0.5578703703703703,0.39556962025316456,0.558345127407079,False
+arf,ARF-01,"{""grace_period"": 50, ""n_models"": 10, ""seed"": 42}",0.6322337962962963,0.2456973293768546,0.49300934339300473,True
+arf,ARF-02,"{""grace_period"": 100, ""n_models"": 10, ""seed"": 42}",0.6365740740740741,0.2010178117048346,0.445413780313187,False
+arf,ARF-03,"{""grace_period"": 50, ""n_models"": 20, ""seed"": 42}",0.6817129629629629,0.16792738275340394,0.48596356719099354,False
+arf,ARF-04,"{""grace_period"": 100, ""n_models"": 20, ""seed"": 42}",0.6603009259259259,0.18585298196948682,0.48828646440952617,False

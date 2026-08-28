@@ -1,0 +1,137 @@
+{
+  "created_at_utc": "2026-08-28T09:07:47.497854+00:00",
+  "environment": {
+    "os": "Windows",
+    "python_executable": "E:\\power forecast\\.python312-embed\\python.exe",
+    "python": "3.12.10",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "river": "0.24.2",
+      "pytest": "9.0.2"
+    }
+  },
+  "files": [
+    {
+      "path": "E:\\power forecast 2\\data\\processed\\market_m2_m3.csv",
+      "bytes": 4211820,
+      "sha256": "ae81ad90863973deb3212b140a360406a967e1c80e2823240a811f17eeec58ed"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline\\split.json",
+      "bytes": 626,
+      "sha256": "6e19fa9d6c894606cba10d35868cd75dda111b5fffba642d06a118df46bb513a"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline\\selection_results.csv",
+      "bytes": 2123,
+      "sha256": "3abcef5013d225050110f0441ea10fe13c094522b8e21b9cc9fdb506bbbd1026"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline\\test_predictions.csv",
+      "bytes": 300146,
+      "sha256": "06e842f635b2713d37dcd77e504d8aa3821bea65b451510a9876661fc737e79c"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline\\metrics.json",
+      "bytes": 751,
+      "sha256": "01de72d5ec50b72e98f69ab7af46d526141ef8b7de6b57cd898478ed9fb66a65"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline\\run_manifest.json",
+      "bytes": 665,
+      "sha256": "5df3a1715263a5a0eb275a2f53bd9bf42f677bcbd25d4ea80fc142299ca6b22c"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline_rerun\\split.json",
+      "bytes": 807,
+      "sha256": "78af851a1b0eca5c1431240526959eb58555cd25d1b1a7c4da73bde7b23c456f"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline_rerun\\selection_results.csv",
+      "bytes": 2123,
+      "sha256": "3abcef5013d225050110f0441ea10fe13c094522b8e21b9cc9fdb506bbbd1026"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline_rerun\\test_predictions.csv",
+      "bytes": 227575,
+      "sha256": "6ed0246e146674eb289a9e5c8fc8eff4024d12e66da3db201dda156bafb25051"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline_rerun\\metrics.json",
+      "bytes": 655,
+      "sha256": "ca1147dce96e5bb2408618e2323e3cc0cbbec0755b7332c50c83efec8c13ccdc"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m2_baseline_rerun\\run_manifest.json",
+      "bytes": 770,
+      "sha256": "91f06c3b45dc1e4647303548aca311086aecc14bf65acd4a5dc4f2246d08e748"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m3_historical_error\\split.json",
+      "bytes": 956,
+      "sha256": "354390de2c3fe0dc85ec0fba9f36542123ee4423fc04d5e678a8fa9ff065fcbf"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m3_historical_error\\selection_results.csv",
+      "bytes": 2121,
+      "sha256": "ab4cbdf179ddf99f7b8d776aab14495c3d2fe46b34c66d8cd9a84a0eae02df22"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m3_historical_error\\test_predictions.csv",
+      "bytes": 227092,
+      "sha256": "17ea5bd413945aa8b729c4165988ebe212a2fbd7fc80667e9a8d52f1ba12a3b7"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m3_historical_error\\metrics.json",
+      "bytes": 654,
+      "sha256": "576deec179b5a96214b37450c75890a33021b3af512f1ecbd6e3d8d3b05f697c"
+    },
+    {
+      "path": "E:\\power forecast 2\\artifacts\\m3_historical_error\\run_manifest.json",
+      "bytes": 921,
+      "sha256": "a3ff4d4e30bbbce61d2bcc8f07a2425e5c8f0fb7bb4f67452b3a81b155f941d9"
+    },
+    {
+      "path": "E:\\power forecast 2\\results\\2026-08-28-m3-historical-error\\README.md",
+      "bytes": 3031,
+      "sha256": "cba2db7ba2861af9371cf08db67bf82c9f28b7263d3dcc8d5428e8acc4cf838c"
+    },
+    {
+      "path": "E:\\power forecast 2\\results\\2026-08-28-m3-historical-error\\m2_m3_comparison.csv",
+      "bytes": 917,
+      "sha256": "fbe6b93495c43445fc545b1ba0180ff188b7a7b48abe4a43c0c3723c5697937c"
+    },
+    {
+      "path": "E:\\power forecast 2\\results\\2026-08-28-m3-historical-error\\m2_rerun_difference.json",
+      "bytes": 2976,
+      "sha256": "93fa1f39eb44b7946446643c6f1e349a307e37ed35c086b6a7d686c6a3bf9de6"
+    },
+    {
+      "path": "E:\\power forecast 2\\scripts\\run_m2_baseline.py",
+      "bytes": 14392,
+      "sha256": "9f86723b66482f276910a58dbfb00d94bcfd694c4b34a3ca5e3148f230bda14a"
+    },
+    {
+      "path": "E:\\power forecast 2\\scripts\\run_m3_experiment.py",
+      "bytes": 22286,
+      "sha256": "c0aabaea3c14065c3d8bd547d816500a0cf8de39a8a27862b9606c02d966deae"
+    },
+    {
+      "path": "E:\\power forecast 2\\tests\\test_preprocess_data.py",
+      "bytes": 3144,
+      "sha256": "d2db5794d81653d9898256d8ee1f4ef44c2c71fa55370d3417764e856f74a87d"
+    },
+    {
+      "path": "E:\\power forecast 2\\tests\\test_m2_baseline.py",
+      "bytes": 3563,
+      "sha256": "4dd03abe12e4f8c8108db20364f659e0bd0287097fb21015066c0204c75a7273"
+    },
+    {
+      "path": "E:\\power forecast 2\\tests\\test_m3_experiment.py",
+      "bytes": 7471,
+      "sha256": "ac4c44aadbec85b7fd492d8048ec133486f1260ebcd8f779439c48d1a08108d1"
+    }
+  ]
+}
